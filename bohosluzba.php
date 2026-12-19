@@ -1221,9 +1221,9 @@ function radkyZalmu(?array $zalm, string $citace): array
 {
     $cislo = zalmCislo($citace);
     if ($cislo !== '') {
-        return [['pokyn', 'Žalm. Zpívá Honza nebo varhanice Lenka. Lid sedí. (' . $cislo . ') – text a nápěv v Korejsovi.']];
+        return [['pokyn', 'Žalm. Zpívá žalmista (Ž). Lid sedí. (' . $cislo . ') – text a nápěv v Korejsovi.']];
     }
-    $r = [['pokyn', 'Kantikum' . ($citace !== '' ? " ($citace)" : '') . '. Zpívá Honza nebo varhanice Lenka. Lid sedí.']];
+    $r = [['pokyn', 'Kantikum' . ($citace !== '' ? " ($citace)" : '') . '. Zpívá žalmista (Ž). Lid sedí.']];
     if (trim((string)($zalm['refren'] ?? '')) !== '') { $r[] = ['Vš', $zalm['refren']]; }
     foreach ($zalm['sloky'] ?? [] as $sloka) { $r[] = ['Ž', $sloka]; }
     if (count($r) === 1) { $r[] = ['pokyn', '(text doplňte z misálu)']; }
@@ -1322,6 +1322,7 @@ function radkyVarA(): array
 function radkyVarB(array $t): array
 {
     return [
+        ['pokyn', 'POZOR: Tuto variantu smí použít jen předsedající, který k podávání svatého přijímání disponuje oprávněním (pověření mimořádného rozdávače svatého přijímání). Bez oprávnění se použije varianta A.'],
         ['pokyn', 'P rozloží korporál a položí purifikatorium, otevře svatostánek, poklekne, vyjme ciborium/kalich a přinese je k oltáři. Položí ciborium/kalich na oltář a zůstane na chvíli klečet před oltářem, zády k lidu. Příprava. Přisluhující mohou doprovázet se svícemi.'],
         ['pokyn', 'Vš SLOKA PÍSNĚ. Zpěv vhodně vyplní přinesení eucharistie.'], ['pokyn', 'Ruce P sepjaté, nikdy rozpjaté.'],
         ['P', PROSTE], ['Vš', OTCE_NAS],
@@ -1388,8 +1389,8 @@ function bohosluzbaHtml(array $p, array $t): string
         $out[] = sekceHtml('Bohoslužba slova', tabulka(radkySlova($p, $t)));
     }
     $out[] = sekceHtml('Přímluvy z modré knížky', '<p><em>VLASTNÍ TEXT PŘÍMLUV.</em></p>');
-    $out[] = sekceHtml('Varianta A: bez Vlasty a Honzy (duchovní přijímání)', tabulka(radkyVarA()));
-    $out[] = sekceHtml('Varianta B: když vede Vlasta nebo Honza (se svatým přijímáním)', tabulka(radkyVarB($t)));
+    $out[] = sekceHtml('Varianta A: duchovní přijímání (předsedající nemá oprávnění podávat svaté přijímání)', tabulka(radkyVarA()));
+    $out[] = sekceHtml('Varianta B: se svatým přijímáním (jen má-li předsedající oprávnění podávat svaté přijímání)', tabulka(radkyVarB($t)));
     $out[] = sekceHtml('Závěrečné obřady (v obou variantách)', tabulka(radkyZaver()));
     return implode("\n", $out);
 }
@@ -1454,7 +1455,7 @@ function stranka(array $p, array $cfg, bool $web = false, ?array $upravy = null,
     $uvod = '<p class="nezobrazovat" style="font-size:8pt;color:#888;margin:0 0 4pt;">Generátor – ' . h(bsVerze()) . '</p>'
         . '<h1>' . h($nadpis) . '</h1>' . ($formular ?? '')
         . '<p class="legenda"><b>Misál:</b> <a href="' . h($zakladni) . '">' . h($zakladni) . '</a>, <b>kalendář:</b> <a href="' . h($zakladni . 'kalendar.htm') . '">' . h($zakladni . 'kalendar.htm') . '</a></p>'
-        . ' ' . '<p class="legenda"><b>Zkratky:</b> <b>P</b> = předsedající (Vlasta nebo Honza, jsou-li přítomni, jinak jiný pověřený), <b>Ž</b> = žalmista (Honza nebo varhanice Lenka), <b>L</b> = lektor, <b>Vš</b> = všichni. Kurzívou jsou řádky, které se nečtou nahlas (pokyny a poznámky). Varianta A platí, když nejsou přítomni ani Vlasta, ani Honza; varianta B, když vede Vlasta nebo Honza.</p>';
+        . ' ' . '<p class="legenda"><b>Zkratky:</b> <b>P</b> = předsedající, <b>Ž</b> = žalmista, <b>L</b> = lektor, <b>Vš</b> = všichni. Kurzívou jsou řádky, které se nečtou nahlas (pokyny a poznámky). Varianta A platí, když předsedající nemá oprávnění podávat svaté přijímání. Variantu B smí použít <b>jen předsedající, který k podávání svatého přijímání disponuje oprávněním</b> (pověření mimořádného rozdávače svatého přijímání); bez něj vždy varianta A.</p>';
     return "<!doctype html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" . h($nadpis) . "</title>\n<style>" . CSS . "</style>\n</head>\n<body>\n$uvod\n"
         . krabiceMse($p, $t, $web, $upravy, $cfg) . "\n" . bohosluzbaHtml($p, $t) . "\n</body>\n</html>\n";
 }
@@ -1490,9 +1491,9 @@ function krabiceMse(array $p, array $t, bool $web, ?array $upravy, array $cfg): 
         $odkazy = array_map(fn($z) => $z['url'] !== null
             ? h('Žl ' . preg_replace('~^Žl?\s*~u', '', $z['cislo'])) . ' (<a href="' . h($z['url']) . '" target="_blank" rel="noopener">Korejs</a>)'
             : h($z['cislo']), $t['zalmy_korejs']);
-        $r[] = '<p>Žalmy vigilie (zpívá Honza nebo varhanice Lenka): ' . implode(', ', $odkazy) . '.</p>';
+        $r[] = '<p>Žalmy vigilie (zpívá žalmista): ' . implode(', ', $odkazy) . '.</p>';
     } elseif ($t['zalm_cislo'] !== '') {
-        $zalm = '<p>Žalm ' . h($t['zalm_cislo']) . ' – zpívá Honza nebo varhanice Lenka. ';
+        $zalm = '<p>Žalm ' . h($t['zalm_cislo']) . ' – zpívá žalmista. ';
         $zalm .= $t['korejs'] !== null
             ? '<a class="tlacitko" href="' . h($t['korejs']) . '" target="_blank" rel="noopener">Tisk žalmu (Korejs)</a>'
             : 'Nápěv na Korejsovi nenalezen, <a href="' . h(rtrim($cfg['korejs'], '/') . '/podlelekcionare.html') . '" target="_blank" rel="noopener">tabulka lekcionáře</a>.';
@@ -2215,8 +2216,8 @@ jeRovno('ferie: stránka s feriálním cyklem', str_contains($hf, 'feriální cy
     jeRovno('citace bez poznámky z webu', ocistiCitaci('Sk 1,12-14 (naznačené ze společných textů)'), 'Sk 1,12-14');
     jeRovno('citace žalmu bez poznámky', ocistiCitaci('Lk 1,46-48a.48b-49 (naznačený ze společných textů)'), 'Lk 1,46-48a.48b-49');
     jeRovno('kantikum vypíše refrén a sloky', radkyZalmu(['citace' => 'Lk 1,46-55', 'refren' => 'Refrén.', 'sloky' => ['Sloka jedna.']], 'Lk 1,46-55'),
-        [['pokyn', 'Kantikum (Lk 1,46-55). Zpívá Honza nebo varhanice Lenka. Lid sedí.'], ['Vš', 'Refrén.'], ['Ž', 'Sloka jedna.']]);
-    jeRovno('žalm s číslem jde na Korejs', radkyZalmu(['refren' => 'R', 'sloky' => []], 'Žl 80 (79), 9+12'), [['pokyn', 'Žalm. Zpívá Honza nebo varhanice Lenka. Lid sedí. (Žl 80 (79)) – text a nápěv v Korejsovi.']]);
+        [['pokyn', 'Kantikum (Lk 1,46-55). Zpívá žalmista (Ž). Lid sedí.'], ['Vš', 'Refrén.'], ['Ž', 'Sloka jedna.']]);
+    jeRovno('žalm s číslem jde na Korejs', radkyZalmu(['refren' => 'R', 'sloky' => []], 'Žl 80 (79), 9+12'), [['pokyn', 'Žalm. Zpívá žalmista (Ž). Lid sedí. (Žl 80 (79)) – text a nápěv v Korejsovi.']]);
     // chybí-li na webu „Slova svatého evangelia podle ...“, odvodí se ze zkratky v citaci
     jeRovno('evangelium podle: odvodí se z citace', evangeliumPodle('Mk 6,1-6'), 'Slova svatého evangelia podle Marka.');
     jeRovno('evangelium podle: neznámá zkratka', evangeliumPodle('Sk 1,1-5'), 'Slova svatého evangelia podle ...');

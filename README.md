@@ -43,7 +43,8 @@ Celý generátor je **jediný soubor `bohosluzba.php`** včetně vestavěných t
 - Krabička obsahuje odkaz na kontrolu, zdroj, žalm (u vigilie všechny) s odkazem na Korejs a tlačítko „Tisk / PDF“. Tisk se zpřístupní až po odeslání kontroly se všemi zaškrtnutými částmi. Krabička se při tisku nezobrazí.
 - Tisk nebo PDF: Ctrl+P v prohlížeči.
 - Stránka nemá přihlášení. Úpravy se nikam neukládají, takže nic nepřepíše. Na veřejném hostingu si ji ale stejně nemusíte zpřístupňovat.
-- Žalm zpívá Honza nebo varhanice Lenka. Ve výstupu je jen číslo žalmu a odkaz na PDF nápěvu.
+- Varianta A (duchovní přijímání) platí vždy, když předsedající nemá oprávnění podávat svaté přijímání. Variantu B (se svatým přijímáním) smí použít **jen předsedající, který k tomu disponuje oprávněním** (pověření mimořádného rozdávače svatého přijímání).
+- Žalm zpívá žalmista. Ve výstupu je jen číslo žalmu a odkaz na PDF nápěvu.
 
 ## Žalm a nápěv
 - Číslo žalmu bere generátor z misálu (Mezizpěv, např. „Žl 80“). Text žalmu do bohoslužby nevkládá.
