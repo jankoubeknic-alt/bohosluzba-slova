@@ -44,7 +44,7 @@ Celý generátor je **jediný soubor `bohosluzba.php`** včetně vestavěných t
 - Tisk nebo PDF: Ctrl+P v prohlížeči.
 - Stránka nemá přihlášení. Úpravy se nikam neukládají, takže nic nepřepíše. Na veřejném hostingu si ji ale stejně nemusíte zpřístupňovat.
 - Varianta A (duchovní přijímání) platí vždy, když předsedající nemá oprávnění podávat svaté přijímání. Variantu B (se svatým přijímáním) smí použít **jen předsedající, který k tomu disponuje oprávněním** (pověření mimořádného rozdávače svatého přijímání).
-- Žalm zpívá žalmista. Ve výstupu je jen číslo žalmu a odkaz na PDF nápěvu.
+- Žalm zpívá žalmista nebo varhaník. Ve výstupu je jen číslo žalmu a odkaz na PDF nápěvu.
 
 ## Žalm a nápěv
 - Číslo žalmu bere generátor z misálu (Mezizpěv, např. „Žl 80“). Text žalmu do bohoslužby nevkládá.
